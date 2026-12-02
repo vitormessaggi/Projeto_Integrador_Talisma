@@ -53,4 +53,4 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e -- privacidade.spec.ts mascaras-cep.spec.ts
+      - run: npm run e2e -- privacidade.spec.ts mascaras-cep.spec.ts vitrine.spec.ts

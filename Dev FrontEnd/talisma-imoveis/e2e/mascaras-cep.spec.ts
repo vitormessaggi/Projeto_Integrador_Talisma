@@ -30,7 +30,7 @@ test("preenche o endereço pelo CEP e mantém os campos editáveis", async ({ pa
     await route.fulfill({ json: { logradouro: "", bairro: "", cidade: "São Paulo", uf: "SP" } });
   });
   await page.goto("/painel?aba=novo-imovel");
-  const cep = page.getByLabel("CEP", { exact: true });
+  const cep = page.getByRole("textbox", { name: "CEP", exact: true });
   await cep.fill("99999999");
   await expect(page.getByText(/CEP não encontrado/)).toBeVisible();
   await cep.fill("01001000");
