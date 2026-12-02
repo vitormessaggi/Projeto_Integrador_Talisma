@@ -16,6 +16,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
+          log-accepted-android-sdk-licenses: false
       - run: chmod +x gradlew && ./gradlew :app:assembleDebug :app:lintDebug
         working-directory: Dev Mobile/talisma-app
         env:
