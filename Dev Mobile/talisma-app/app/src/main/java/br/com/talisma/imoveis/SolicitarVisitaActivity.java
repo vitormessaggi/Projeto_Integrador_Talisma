@@ -92,6 +92,11 @@ public class SolicitarVisitaActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (SelecionarImovelActivity.sessaoDeCorretor(this)) {
+            startActivity(PainelCorretorActivity.intent(this));
+            finish();
+            return;
+        }
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_solicitar_visita);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {

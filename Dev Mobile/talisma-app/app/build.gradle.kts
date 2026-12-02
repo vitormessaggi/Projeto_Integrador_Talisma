@@ -34,8 +34,9 @@ android {
         applicationId = "br.com.talisma.imoveis"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.1"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "API_URL", "\"$apiUrl\"")
     }
@@ -54,6 +55,11 @@ android {
     }
 
     buildTypes {
+        create("qa") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".qa"
+            matchingFallbacks += listOf("debug")
+        }
         release {
             signingConfig = signingConfigs.getByName("demonstracao")
             isMinifyEnabled = false
@@ -63,6 +69,7 @@ android {
             )
         }
     }
+    testBuildType = "qa"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -77,4 +84,7 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test:core:1.7.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
 }

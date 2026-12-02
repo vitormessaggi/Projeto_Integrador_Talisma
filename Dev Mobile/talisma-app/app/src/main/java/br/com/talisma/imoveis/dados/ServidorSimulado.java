@@ -438,6 +438,38 @@ public class ServidorSimulado {
         return visita(db, id, visitaId);
     }
 
+    /** Visitas vinculadas aos imóveis do corretor autenticado, também no modo demonstração. */
+    public List<Visita> visitasDoCorretor(@Nullable String token) throws ApiException {
+        simularRede();
+        SQLiteDatabase db = banco();
+        long corretorId = corretorDoToken(db, token);
+        List<Visita> resultado = new ArrayList<>();
+        try (Cursor c = db.query(BancoLocal.SIM_VISITA, COLUNAS_VISITA, null, null,
+                null, null, "criada_em DESC, id DESC")) {
+            while (c.moveToNext()) {
+                Visita visita = visitaDoCursor(c);
+                Imovel imovel = imovelDoSeed(visita.imovelId);
+                if (imovel != null && imovel.corretorId == corretorId) resultado.add(visita);
+            }
+        }
+        return resultado;
+    }
+
+    public void atualizarVisitaDoCorretor(@Nullable String token, long id, String status) throws ApiException {
+        for (Visita visita : visitasDoCorretor(token)) {
+            if (visita.id != id) continue;
+            boolean permitido = (Visita.CONFIRMADA.equals(status) && Visita.PENDENTE.equals(visita.status))
+                    || (Visita.CONCLUIDA.equals(status) && Visita.CONFIRMADA.equals(visita.status))
+                    || (Visita.CANCELADA.equals(status) && visita.podeCancelar());
+            if (!permitido) throw new ApiException(409, "Transição indisponível");
+            ContentValues valores = new ContentValues();
+            valores.put("status", status);
+            banco().update(BancoLocal.SIM_VISITA, valores, "id = ?", new String[]{String.valueOf(id)});
+            return;
+        }
+        throw new ApiException(404, "Visita não encontrada");
+    }
+
     // ---------------------------------------------------------------- fotos do corretor (D3, D33, 2.5.2)
 
     /** {@code GET /api/corretor/imoveis}: imóveis do corretor logado; conta que não é corretor → 403. */

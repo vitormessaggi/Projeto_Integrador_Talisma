@@ -28,7 +28,7 @@ public final class Sessao {
         return context.getApplicationContext().getSharedPreferences(ARQUIVO, Context.MODE_PRIVATE);
     }
 
-    public static void salvar(Context context, String token, Usuario usuario) {
+    public static synchronized void salvar(Context context, String token, Usuario usuario) {
         JSONObject json = usuario.paraJson();
         json.remove("cpf");
         prefs(context).edit()
@@ -39,7 +39,10 @@ public final class Sessao {
     }
 
     /** Atualiza só os dados do usuário (ex.: após editar o perfil), mantendo o token. */
-    public static void atualizarUsuario(Context context, Usuario usuario) {
+    public static synchronized void atualizarUsuario(Context context, Usuario usuario) {
+        Usuario atual = usuario(context);
+        // Uma resposta iniciada pela conta anterior não pode trocar o papel da conta atual.
+        if (atual == null || atual.id != usuario.id || !logado(context)) return;
         JSONObject json = usuario.paraJson();
         json.remove("cpf");
         prefs(context).edit().putString(CHAVE_USUARIO, json.toString()).apply();
@@ -71,11 +74,11 @@ public final class Sessao {
 
     public static String refresh(Context context) { return Cofre.ler(prefs(context).getString("refresh", null)); }
 
-    public static void tokens(Context context, String acesso, String refresh) {
+    public static synchronized void tokens(Context context, String acesso, String refresh) {
         prefs(context).edit().putString(CHAVE_TOKEN, Cofre.cifrar(acesso)).putString("refresh", Cofre.cifrar(refresh)).commit();
     }
 
-    public static void limpar(Context context) {
+    public static synchronized void limpar(Context context) {
         prefs(context).edit().clear().apply();
     }
 }

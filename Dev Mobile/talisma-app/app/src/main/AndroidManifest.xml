@@ -25,6 +25,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Talisma">
+        <activity android:name=".PainelCorretorActivity" android:exported="false" />
         <activity
             android:name=".HomeActivity"
             android:exported="true">

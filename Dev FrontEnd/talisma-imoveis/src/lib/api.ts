@@ -69,6 +69,14 @@ export function retornoSeguro(retorno?: string | null) {
   return retorno && /^\/(?!\/)[a-zA-Z0-9/?&=._%+-]*$/.test(retorno) ? retorno : "/conta";
 }
 
+export function destinoDoPerfil(perfil: string | undefined, retorno: string) {
+  const destino = retornoSeguro(retorno);
+  if (perfil === "CORRETOR" || perfil === "ADMIN") {
+    return /^\/painel(?:[/?]|$)/.test(destino) || destino === "/conta/privacidade" ? destino : "/painel";
+  }
+  return perfil === "FUNCIONARIO" ? "/conta" : destino;
+}
+
 export async function privada<T>(path: string, retorno = "/conta"): Promise<T> {
   const jar = await cookies();
   const acesso = jar.get(acessoCookie)?.value;

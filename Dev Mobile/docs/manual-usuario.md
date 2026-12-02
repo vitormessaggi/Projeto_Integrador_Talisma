@@ -112,10 +112,22 @@ corretor confirma (no modo demonstração, após 2 minutos). Dá para **cancelar
 |---|---|---|---|
 | ![Dados](prints/t06/dados_pessoais_retrato.png) | ![Alterar senha](prints/t06/alterar_senha_sucesso_retrato.png) | ![Fale conosco](prints/t06/fale_conosco_retrato.png) | ![Termos](prints/t06/termos_retrato.png) |
 
-## 10. Área do corretor: fotos dos imóveis
+## 10. Painel do corretor: contatos, visitas e fotos
 
-Na tela Entrar, toque em **Acesse a área interna** e entre com uma conta de corretor (`corretor@teste.com`);
-contas de cliente são recusadas. Escolha o imóvel, adicione fotos pela **câmera** ou pela **galeria**, remova
+Entre com uma conta de corretor: o login comum reconhece o perfil e abre o **Painel do corretor**.
+O atalho **Acesse a área interna** continua disponível e recusa contas de cliente. `corretor@teste.com`
+é exclusivo do modo demonstração; para a AWS use uma conta real cadastrada pela administração.
+
+Em **Contatos**, consulte os atendimentos atribuídos a você, a mensagem e o telefone do cliente.
+**Atualizar atendimento** permite iniciar ou encerrar o contato. Em **Visitas**, confirme ou cancele
+um pedido pendente e conclua uma visita confirmada. A alteração exige confirmação e é salva na API;
+as notificações seguem as regras do servidor. **Atualizar lista** busca os pedidos mais recentes.
+
+Em **Meu perfil**, o menu **Painel do corretor** permite retornar à área interna. Os menus de contatos
+e favoritos do cliente não aparecem nesse perfil. Reabrir o aplicativo mantém o painel da sessão
+de corretor; sair remove a sessão e as telas da conta anterior da pilha.
+
+Em **Imóveis e fotos**, escolha o imóvel, adicione fotos pela **câmera** ou pela **galeria**, remova
 as que não quiser e toque em **Enviar N fotos**. Se o envio falhar, toque na foto para reenviar. As fotos enviadas
 aparecem no Detalhe do imóvel.
 

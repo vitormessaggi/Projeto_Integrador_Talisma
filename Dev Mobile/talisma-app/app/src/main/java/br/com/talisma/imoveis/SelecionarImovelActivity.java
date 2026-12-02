@@ -135,6 +135,8 @@ public class SelecionarImovelActivity extends AppCompatActivity {
                 .setNegativeButton(R.string.acao_cancelar, null)
                 .setPositiveButton(R.string.corretor_sair, (d, w) -> {
                     new ContaRepository(this).sair();
+                    startActivity(new Intent(this, PerfilActivity.class)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
                     finish();
                 })
                 .show();

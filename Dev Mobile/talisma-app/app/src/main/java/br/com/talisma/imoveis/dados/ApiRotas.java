@@ -34,6 +34,7 @@ public final class ApiRotas {
     // Visitas
     public static final String VISITAS = "/api/v1/visitas";
     public static final String MINHAS_VISITAS = "/api/v1/visitas";
+    public static final String LEADS = "/api/v1/leads";
 
     // Corretor
     public static final String IMOVEIS_CORRETOR = "/api/v1/gestao/imoveis";

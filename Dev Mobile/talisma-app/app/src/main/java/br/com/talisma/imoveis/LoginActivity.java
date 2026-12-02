@@ -33,9 +33,9 @@ import br.com.talisma.imoveis.util.Validacoes;
  * esta tela com {@code registerForActivityResult} e continua a ação no {@code RESULT_OK}. Extra
  * {@link #EXTRA_MENSAGEM}: aviso mostrado ao abrir ("Sua sessão expirou").
  * <p>
- * Corretor (D3, D33, 6.3): login no modo CORRETOR abre SelecionarImovel (a não ser que
- * {@link #EXTRA_ABRIR_AREA_CORRETOR} seja {@code false} — quando é a própria SelecionarImovel que pediu o
- * login); se a sessão já é de corretor, tocar em "Acesse a área interna" abre SelecionarImovel direto.
+ * O login comum reconhece o papel retornado pela API e abre o painel do corretor. O acesso interno
+ * exige CORRETOR; {@link #EXTRA_ABRIR_AREA_CORRETOR} pode ser false para retomar a tela protegida
+ * que pediu autenticação. Uma nova entrada no painel remove as telas da conta anterior da pilha.
  * <p>
  * Erros: credencial inválida no campo senha; conta bloqueada em diálogo (RN-002); e-mail não verificado →
  * VerificarEmail(CADASTRO); perfil diferente do modo → "Esta conta não é de corretor/cliente" no campo e-mail.
@@ -44,7 +44,7 @@ public class LoginActivity extends AppCompatActivity {
 
     public static final String EXTRA_MODO = "modo";
     public static final String EXTRA_MENSAGEM = "mensagem";
-    /** {@code false} = não abrir SelecionarImovel após o login de corretor (padrão {@code true}). */
+    /** {@code false} = retomar a tela que pediu autenticação, sem abrir outro painel. */
     public static final String EXTRA_ABRIR_AREA_CORRETOR = "abrir_area_corretor";
 
     private ContaRepository contaRepository;
@@ -118,7 +118,7 @@ public class LoginActivity extends AppCompatActivity {
         // Aberta já no modo CORRETOR com sessão de corretor: vai direto para a área interna (6.3)
         if (savedInstanceState == null && Usuario.CORRETOR.equals(modo) && abrirAreaCorretor()
                 && SelecionarImovelActivity.sessaoDeCorretor(this)) {
-            startActivity(SelecionarImovelActivity.intent(this));
+            startActivity(PainelCorretorActivity.intent(this));
             setResult(RESULT_OK);
             finish();
             return;
@@ -143,7 +143,7 @@ public class LoginActivity extends AppCompatActivity {
     /** "É corretor? Acesse a área interna": sessão de corretor abre SelecionarImovel direto; senão troca o modo (6.3). */
     private void abrirAreaInterna() {
         if (SelecionarImovelActivity.sessaoDeCorretor(this)) {
-            startActivity(SelecionarImovelActivity.intent(this));
+            startActivity(PainelCorretorActivity.intent(this));
             setResult(RESULT_OK);
             finish();
             return;
@@ -184,13 +184,17 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
         btnEntrar.setEnabled(false);
-        contaRepository.entrar(email, senha, modo, new Tarefas.Callback<Usuario>() {
+        // O acesso comum reconhece o papel devolvido pela API. A área interna continua
+        // exigindo corretor; o usuário não precisa escolher seu papel para entrar.
+        contaRepository.entrar(email, senha, Usuario.CORRETOR.equals(modo) ? Usuario.CORRETOR : null, new Tarefas.Callback<Usuario>() {
             @Override
             public void sucesso(Usuario usuario) {
                 if (usuario.isCorretor() && abrirAreaCorretor()) {
-                    startActivity(SelecionarImovelActivity.intent(LoginActivity.this));
+                    startActivity(PainelCorretorActivity.intent(LoginActivity.this)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
                 }
-                setResult(RESULT_OK);
+                // Não retomar uma solicitação de cliente usando a conta do corretor.
+                setResult(usuario.isCorretor() && !Usuario.CORRETOR.equals(modo) ? RESULT_CANCELED : RESULT_OK);
                 finish();
             }
 

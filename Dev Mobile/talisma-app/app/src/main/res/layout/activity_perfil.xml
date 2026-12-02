@@ -118,6 +118,17 @@
             android:paddingBottom="@dimen/espaco_24">
 
             <TextView
+                android:id="@+id/itemPainelCorretor"
+                style="@style/ItemMenu"
+                android:text="@string/painel_corretor_titulo"
+                android:visibility="gone" />
+
+            <View
+                android:id="@+id/divPainelCorretor"
+                style="@style/Divisoria"
+                android:visibility="gone" />
+
+            <TextView
                 android:id="@+id/itemDadosPessoais"
                 style="@style/ItemMenu"
                 android:text="@string/perfil_dados_pessoais" />

@@ -4,7 +4,7 @@ import { versaoLegal } from "./legal";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { validadeRenovacao, acessoCookie, chamada, ErroApi, renovacaoCookie, retornoSeguro, type Schemas } from "./api";
+import { validadeRenovacao, acessoCookie, chamada, destinoDoPerfil, ErroApi, renovacaoCookie, retornoSeguro, type Schemas } from "./api";
 import { formatos, normalizarCampo } from "./campos-formatados";
 
 export type Estado = { erro?: string; sucesso?: string };
@@ -57,8 +57,8 @@ export async function autenticar(modo: Modo, retorno: string, _estado: Estado, f
   let proximo: string | undefined;
   try {
     if (modo === "sessao") {
-      await renovar();
-      proximo = destino;
+      const tokens = await renovar();
+      proximo = destinoDoPerfil(tokens.usuario.perfil, destino);
     } else {
       if (modo === "cadastro" && form.get("senha") !== form.get("confirmarSenha")) return { erro: "As senhas precisam ser iguais." };
       const corpo = camposDoFormulario(form, ["nome", "email", "senha", "codigo", "novaSenha"]);
@@ -70,7 +70,7 @@ export async function autenticar(modo: Modo, retorno: string, _estado: Estado, f
       const retornoQuery = `?retorno=${encodeURIComponent(destino)}`;
       if (modo === "entrar" && tokens) {
         await guardar(tokens);
-        proximo = destino === "/conta" && tokens.usuario.perfil !== "CLIENTE" ? "/painel" : destino;
+        proximo = destinoDoPerfil(tokens.usuario.perfil, destino);
       } else if (modo === "cadastro") proximo = "/verificar-email" + retornoQuery;
       else if (modo === "recuperar") proximo = "/redefinir-senha" + retornoQuery;
       else if (modo === "verificar" || modo === "redefinir") proximo = "/entrar" + retornoQuery;
@@ -148,7 +148,8 @@ export async function sair() {
   const jar = await cookies();
   const refreshToken = jar.get(renovacaoCookie)?.value;
   if (refreshToken) {
-    await chamada("/auth/logout", { method: "POST", body: JSON.stringify({ refreshToken }) });
+    // Sair deste navegador também funciona quando a sessão remota já expirou ou a API está offline.
+    await chamada("/auth/logout", { method: "POST", body: JSON.stringify({ refreshToken }) }).catch(() => undefined);
   }
   jar.delete(acessoCookie);
   jar.delete(renovacaoCookie);

@@ -50,6 +50,11 @@ public class MeusContatosActivity extends AppCompatActivity implements ContatoAd
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (SelecionarImovelActivity.sessaoDeCorretor(this)) {
+            startActivity(PainelCorretorActivity.intent(this));
+            finish();
+            return;
+        }
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_meus_contatos);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -76,6 +81,7 @@ public class MeusContatosActivity extends AppCompatActivity implements ContatoAd
     @Override
     protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         if (Sessao.logado(this)) {
             carregar();
         }

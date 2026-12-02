@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/barra_topo_corretor" />
+
+    <TextView
+        android:id="@+id/txtSaudacao"
+        style="@style/Texto.Corpo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/margem_tela"
+        android:paddingTop="@dimen/espaco_12" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/margem_tela">
+
+        <Button
+            android:id="@+id/btnImoveisCorretor"
+            style="@style/Botao.Contorno"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/painel_corretor_imoveis" />
+
+        <Button
+            android:id="@+id/btnPerfilCorretor"
+            style="@style/Botao.Texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/painel_corretor_perfil" />
+    </LinearLayout>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/abasAtendimentos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabMode="fixed">
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/painel_corretor_contatos" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/painel_corretor_visitas" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <Button
+        android:id="@+id/btnAtualizarPainel"
+        style="@style/Botao.Texto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/painel_corretor_atualizar" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAtendimentos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/margem_tela"
+            android:paddingBottom="@dimen/espaco_16" />
+
+        <include android:id="@+id/estadoTela" layout="@layout/estado_tela" />
+    </FrameLayout>
+</LinearLayout>

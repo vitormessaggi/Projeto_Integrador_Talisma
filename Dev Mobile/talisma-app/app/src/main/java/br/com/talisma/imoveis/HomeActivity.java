@@ -61,6 +61,12 @@ public class HomeActivity extends AppCompatActivity implements ImovelAdapter.Ouv
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState == null && Intent.ACTION_MAIN.equals(getIntent().getAction())
+                && SelecionarImovelActivity.sessaoDeCorretor(this)) {
+            startActivity(PainelCorretorActivity.intent(this));
+            finish();
+            return;
+        }
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_home);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -102,6 +108,7 @@ public class HomeActivity extends AppCompatActivity implements ImovelAdapter.Ouv
     @Override
     protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         if (modoCarregado != Preferencias.modoDemonstracao(this)) {
             carregar(); // o Modo demonstração foi alternado no Perfil: os destaques vêm da outra fonte (6.7)
         }

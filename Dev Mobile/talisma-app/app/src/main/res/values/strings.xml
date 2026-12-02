@@ -253,4 +253,22 @@
     <!-- Estado de tela (6.4) -->
     <string name="estado_carregando">Carregando…</string>
     <string name="estado_tentar_novamente">Tentar novamente</string>
+    <string name="painel_corretor_titulo">Painel do corretor</string>
+    <string name="painel_corretor_legenda">Gerencie seus contatos e visitas</string>
+    <string name="painel_corretor_imoveis">Imóveis e fotos</string>
+    <string name="painel_corretor_perfil">Meu perfil</string>
+    <string name="painel_corretor_contatos">Contatos</string>
+    <string name="painel_corretor_visitas">Visitas</string>
+    <string name="painel_corretor_atualizar">Atualizar lista</string>
+    <string name="painel_corretor_status">Atualizar atendimento</string>
+    <string name="painel_corretor_confirmar_status">Alterar para “%1$s”?</string>
+    <string name="painel_corretor_ver_imovel">Ver imóvel</string>
+    <string name="painel_corretor_visita_numero">Visita #%1$d</string>
+    <string name="painel_corretor_contato_numero">Contato #%1$d · %2$s</string>
+    <string name="painel_corretor_telefone">Telefone: %1$s</string>
+    <string name="painel_corretor_novo">Novo</string>
+    <string name="painel_corretor_em_atendimento">Em atendimento</string>
+    <string name="painel_corretor_encerrado">Encerrado</string>
+    <string name="painel_corretor_sem_visitas">Nenhuma visita atribuída a você.</string>
+    <string name="painel_corretor_sem_contatos">Nenhum contato atribuído a você.</string>
 </resources>

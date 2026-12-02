@@ -116,8 +116,11 @@ public class DetalheImovelActivity extends AppCompatActivity {
             descricaoExpandida = !descricaoExpandida;
             atualizarDescricao();
         });
-        findViewById(R.id.btnInteresse).setOnClickListener(v -> startActivity(
-                new Intent(this, SolicitarVisitaActivity.class).putExtra(EXTRA_IMOVEL_ID, imovelId).putExtra("finalidade", imovel == null ? null : imovel.finalidade)));
+        findViewById(R.id.btnInteresse).setOnClickListener(v -> {
+            if (SelecionarImovelActivity.sessaoDeCorretor(this)) startActivity(PainelCorretorActivity.intent(this));
+            else startActivity(new Intent(this, SolicitarVisitaActivity.class).putExtra(EXTRA_IMOVEL_ID, imovelId)
+                    .putExtra("finalidade", imovel == null ? null : imovel.finalidade));
+        });
         EstadoTela.aoTentarNovamente(estado, this::carregar);
 
         carregar();
@@ -133,6 +136,7 @@ public class DetalheImovelActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         mapa.onResume();
+        if (imovel != null) atualizarAcoesDaConta();
     }
 
     @Override
@@ -250,10 +254,18 @@ public class DetalheImovelActivity extends AppCompatActivity {
                 ? imovel.endereco : ImovelAdapter.localizacao(this, imovel);
         txtEndereco.setText(endereco);
         mostrarMapa();
-        Button btnInteresse = findViewById(R.id.btnInteresse);
-        btnInteresse.setText(imovel.isLocacao() ? R.string.detalhe_alugar_agora : R.string.detalhe_comprar_agora);
+        atualizarAcoesDaConta();
         EstadoTela.esconder(estado);
         conteudo.setVisibility(View.VISIBLE);
+    }
+
+    private void atualizarAcoesDaConta() {
+        boolean corretor = SelecionarImovelActivity.sessaoDeCorretor(this);
+        ((Button) findViewById(R.id.btnInteresse)).setText(corretor ? R.string.painel_corretor_titulo
+                : imovel.isLocacao() ? R.string.detalhe_alugar_agora : R.string.detalhe_comprar_agora);
+        ((TextView) findViewById(R.id.txtLegendaCta)).setText(corretor
+                ? R.string.painel_corretor_legenda : R.string.detalhe_legenda_cta);
+        btnFavorito.setVisibility(corretor ? View.GONE : View.VISIBLE);
     }
 
     /** 4 linhas com "Ver mais"; o link some quando a descrição cabe inteira. */

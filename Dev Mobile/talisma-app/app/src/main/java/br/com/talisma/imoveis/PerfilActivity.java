@@ -62,6 +62,7 @@ public class PerfilActivity extends AppCompatActivity {
         findViewById(R.id.btnEntrar).setOnClickListener(v -> login.launch(LoginActivity.intent(this, Usuario.CLIENTE)));
         findViewById(R.id.btnCadastrar).setOnClickListener(v -> login.launch(new Intent(this, CadastroActivity.class)));
         findViewById(R.id.itemDadosPessoais).setOnClickListener(v -> startActivity(new Intent(this, DadosPessoaisActivity.class)));
+        findViewById(R.id.itemPainelCorretor).setOnClickListener(v -> startActivity(PainelCorretorActivity.intent(this)));
         findViewById(R.id.itemMeusFavoritos).setOnClickListener(v -> {
             Intent intent = new Intent(this, FavoritosActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
@@ -108,15 +109,19 @@ public class PerfilActivity extends AppCompatActivity {
             imgAvatar.setContentDescription(getString(R.string.perfil_convidado));
         }
         int seLogado = logado ? View.VISIBLE : View.GONE;
+        boolean corretor = logado && usuario.isCorretor();
+        int seCliente = logado && Usuario.CLIENTE.equals(usuario.perfil) ? View.VISIBLE : View.GONE;
+        findViewById(R.id.itemPainelCorretor).setVisibility(corretor ? View.VISIBLE : View.GONE);
+        findViewById(R.id.divPainelCorretor).setVisibility(corretor ? View.VISIBLE : View.GONE);
         int seDeslogado = logado ? View.GONE : View.VISIBLE;
         findViewById(R.id.btnEntrar).setVisibility(seDeslogado);
         findViewById(R.id.btnCadastrar).setVisibility(seDeslogado);
         findViewById(R.id.itemDadosPessoais).setVisibility(seLogado);
         findViewById(R.id.divDadosPessoais).setVisibility(seLogado);
-        findViewById(R.id.itemMeusFavoritos).setVisibility(seLogado);
-        findViewById(R.id.divMeusFavoritos).setVisibility(seLogado);
-        findViewById(R.id.itemMeusContatos).setVisibility(seLogado);
-        findViewById(R.id.divMeusContatos).setVisibility(seLogado);
+        findViewById(R.id.itemMeusFavoritos).setVisibility(seCliente);
+        findViewById(R.id.divMeusFavoritos).setVisibility(seCliente);
+        findViewById(R.id.itemMeusContatos).setVisibility(seCliente);
+        findViewById(R.id.divMeusContatos).setVisibility(seCliente);
         findViewById(R.id.itemAlterarSenha).setVisibility(seLogado);
         findViewById(R.id.divAlterarSenha).setVisibility(seLogado);
         findViewById(R.id.btnSair).setVisibility(seLogado);
@@ -129,7 +134,9 @@ public class PerfilActivity extends AppCompatActivity {
                 .setNegativeButton(R.string.acao_cancelar, null)
                 .setPositiveButton(R.string.perfil_sair, (d, w) -> {
                     contaRepository.sair();
-                    atualizarSessao();
+                    startActivity(new Intent(this, PerfilActivity.class)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+                    finish();
                 })
                 .show();
     }
