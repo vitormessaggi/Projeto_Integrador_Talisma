@@ -53,3 +53,19 @@ Removidos `.env.example`, `Animal.java`, validador CPF Java sem uso após minimi
 [Guia da AWS](aws.md) · [Passo a passo atual](rodar-aplicacao.md)
 
 A alteração pré-existente de uma linha na rota pública de fotos do frontend foi preservada.
+
+## Verificação de entrega — 02/12/2026
+
+| Verificação | Resultado e limite |
+|---|---|
+| GitHub Actions | Android, backend e frontend aprovados no [run 26](https://github.com/vitormessaggi/Projeto_Integrador_Talisma/actions/runs/46979260173), revisão `2457dba`. A instalação Android passou a listar os pacotes suportados explicitamente, removendo a dependência do pacote descontinuado `tools`. |
+| Consolidação | `chatbot`, `codex/cadastro-equipe`, `codex/treinamento-lgpd-corretores` e `feature/doc-ciberseguranca` foram integradas e removidas após a conferência de ancestralidade. Somente `main` permanece. O código antigo do chatbot já havia sido incorporado e evoluído para FastAPI; essa implementação foi preservada. |
+| Web local | Typecheck, lint e build aprovados. Playwright: 9 aprovados, 2 não executados (Mailpit e conta descartável real ausentes). Busca e navegação por teclado verificadas em 320, 768 e 1600 px. Os testes de vitrine agora também rodam no CI. |
+| Dependências web | Atualização compatível do lockfile; `npm audit` retornou zero vulnerabilidades após a atualização. |
+| Android local | Debug, release assinado e lint compilados com JDK 21 / SDK 36. Lint: zero erros e 87 avisos. APKs compilados com `API_URL=https://18.234.173.76`. |
+| Android no emulador | Pixel 9, imagem Android API 37.1. Em modo demonstração: navegação, busca de locação, detalhe, galeria, favorito persistindo após login e abertura da solicitação de visita conferidos. Detalhe e formulário de visita conferidos com fonte 130%; rotação e rolagem do formulário sem fechamento inesperado. Nenhum erro AndroidRuntime observado. Não equivale a teste em aparelho físico, API 24 ou integração real AWS. |
+| Orientações mobile | Corrigidas as credenciais de demonstração nos guias: senha `12345678` e código `123456`, conforme os dados e o servidor simulado atuais. |
+| Integração AWS | Pendente: certificado apresentado pelo IP `18.234.173.76` cobre apenas o IP antigo `54.161.51.14`. HTTPS normal falha na validação de identidade; o Android exibe o estado de erro de conexão. Uma consulta de diagnóstico com validação TLS desativada retornou catálogo HTTP 200 e 21 imóveis; isso não conta como aprovação da integração HTTPS. Nenhuma validação TLS foi desativada nos clientes. |
+| Acesso ao servidor | SSH à porta 22 expirou. A correção remota do certificado e a validação de Lia, contas, Mailpit, fotos e visitas reais dependem de acesso SSH/SSM ao laboratório. |
+
+Evidências locais desta execução: `.local/validacao/` (capturas e hierarquias Android) e `Dev FrontEnd/talisma-imoveis/test-results/`. Não adicionar APKs, logs privados, chaves ou credenciais ao Git.

@@ -4,7 +4,7 @@ Manual atualizado em 18/11/2026 · App 1.0 · EAP 2.6.3. O app mostra os imóvei
 visitas com um corretor e permite ao corretor enviar fotos dos imóveis. A Lia responde a perguntas sobre a imobiliária e o catálogo.
 
 > O app usa a **API real por padrão**. O modo demonstração pode ser ativado no Perfil e utiliza dados fictícios internos, sem conta na AWS.
-> Contas de teste: `cliente@teste.com` / `1234`, `corretor@teste.com` / `1234` e `bloqueada@teste.com`
+> Contas de teste: `cliente@teste.com` / `12345678`, `corretor@teste.com` / `12345678` e `bloqueada@teste.com`
 > (conta bloqueada). Código de verificação de e-mail no modo simulado: `123456`.
 
 ## Conversar com a Lia

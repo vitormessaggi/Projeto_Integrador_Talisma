@@ -37,8 +37,8 @@ export JAVA_HOME="/c/Program Files/Android/Android Studio/jbr"
 - No **modo demonstração** (desligado por padrão), o
   `ServidorSimulado` lê `app/src/main/assets/fake/` (`imoveis.json`, `usuarios.json`, `fotos/`) e grava
   nas tabelas `sim_*` do SQLite, com atraso de ~600 ms.
-- **Contas de teste** (só no modo demonstração): `cliente@teste.com` / `1234`, `corretor@teste.com` / `1234`
-  e `bloqueada@teste.com` (conta bloqueada — RN-002). Código de verificação de e-mail: `1234`.
+- **Contas de teste** (só no modo demonstração): `cliente@teste.com` / `12345678`, `corretor@teste.com` / `12345678`
+  e `bloqueada@teste.com` (conta bloqueada — RN-002). Código de verificação de e-mail: `123456`.
 - A origem configurada entra em `BuildConfig.API_URL`. O catálogo usa `/api/v1/` e o chat usa `POST /chat`.
 
 - **Alternar modo demonstração × API:** no Perfil (logado ou não), toque **5 vezes em "Versão 1.0"**. O diálogo
