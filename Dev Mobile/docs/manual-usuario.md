@@ -112,7 +112,7 @@ corretor confirma (no modo demonstração, após 2 minutos). Dá para **cancelar
 |---|---|---|---|
 | ![Dados](prints/t06/dados_pessoais_retrato.png) | ![Alterar senha](prints/t06/alterar_senha_sucesso_retrato.png) | ![Fale conosco](prints/t06/fale_conosco_retrato.png) | ![Termos](prints/t06/termos_retrato.png) |
 
-## 10. Painel do corretor: contatos, visitas e fotos
+## 10. Painel do corretor: contatos, visitas, cadastro e fotos
 
 Entre com uma conta de corretor: o login comum reconhece o perfil e abre o **Painel do corretor**.
 O atalho **Acesse a área interna** continua disponível e recusa contas de cliente. `corretor@teste.com`
@@ -131,6 +131,13 @@ Em **Imóveis e fotos**, escolha o imóvel, adicione fotos pela **câmera** ou p
 as que não quiser e toque em **Enviar N fotos**. Se o envio falhar, toque na foto para reenviar. As fotos enviadas
 aparecem no Detalhe do imóvel.
 
+Para cadastrar, toque **Cadastrar imóvel** na lista de imóveis do corretor. O formulário tem três etapas:
+proprietário e descrição; características e oferta; endereço. É possível selecionar um proprietário
+já vinculado ao corretor ou informar um novo. **Anterior** permite revisar os dados antes de salvar.
+**Salvar rascunho** cadastra o imóvel e oferece **Adicionar fotos** ou **Voltar à lista**. O rascunho
+fica identificado na lista interna e precisa seguir a aprovação do painel de gestão para entrar na
+vitrine. No modo demonstração, os rascunhos e fotos ficam somente neste aparelho.
+
 | Login do corretor | Selecionar imóvel | Fotos novas | Enviando | Falhou (reenviar) | No Detalhe |
 |---|---|---|---|---|---|
 | ![Corretor](prints/t08/login_corretor_retrato.png) | ![Selecionar](prints/t08/selecionar_imovel_retrato.png) | ![Novas](prints/t08/fotos_novas_retrato.png) | ![Enviando](prints/t08/fotos_enviando_retrato.png) | ![Falhou](prints/t08/fotos_envio_falhou_retrato.png) | ![Detalhe](prints/t08/detalhe_fotos_enviadas_retrato.png) |
@@ -146,7 +153,7 @@ nada foi visto antes, aparece "Sem conexão" com o botão **Tentar novamente**.
 
 ## 12. Modo demonstração
 
-No Perfil, toque **5 vezes em "Versão 1.0"** para abrir o diálogo **Modo demonstração**. Ligado, o app usa os
+No Perfil, toque **5 vezes no número da versão** para abrir o diálogo **Modo demonstração**. Ligado, o app usa os
 dados internos; desligado, usa a API real. **Simular sem conexão** serve para testar o comportamento offline.
 Ao alternar, a sessão e os dados salvos são limpos.
 

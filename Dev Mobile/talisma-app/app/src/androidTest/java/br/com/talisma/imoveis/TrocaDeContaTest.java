@@ -184,6 +184,57 @@ public class TrocaDeContaTest {
         onView(withId(android.R.id.button1)).perform(click());
     }
 
+    @Test public void cadastroNativoSalvaRascunhoSemPublicarEPermiteFotos() throws Exception {
+        entrarCorretor();
+        String titulo = "Casa de demonstração " + System.currentTimeMillis();
+        try (ActivityScenario<CadastrarImovelActivity> tela = ActivityScenario.launch(CadastrarImovelActivity.class)) {
+            onView(withId(R.id.btnEtapaSeguinte)).perform(click());
+            onView(withId(R.id.txtEtapaCadastro)).check(matches(withText("Etapa 1 de 3")));
+            preencherCampo(R.id.edtNomeProprietario, "Proprietária fictícia");
+            preencherCampo(R.id.edtTelefoneProprietario, "11900000000");
+            preencherCampo(R.id.edtTituloImovel, titulo);
+            preencherCampo(R.id.edtDescricaoImovel, "Imóvel fictício para apresentação do cadastro nativo.");
+            onView(withId(R.id.btnEtapaSeguinte)).perform(click());
+            preencherCampo(R.id.edtPrecoImovel, "480000"); preencherCampo(R.id.edtAreaImovel, "120");
+            preencherCampo(R.id.edtQuartosImovel, "3"); preencherCampo(R.id.edtBanheirosImovel, "2"); preencherCampo(R.id.edtVagasImovel, "2");
+            onView(withId(R.id.btnEtapaSeguinte)).perform(click());
+            preencherCampo(R.id.edtCepImovel, "06400000"); preencherCampo(R.id.edtUfImovel, "SP");
+            preencherCampo(R.id.edtCidadeImovel, "Barueri"); preencherCampo(R.id.edtBairroImovel, "Centro");
+            preencherCampo(R.id.edtRuaImovel, "Rua de demonstração"); preencherCampo(R.id.edtNumeroImovel, "120");
+            onView(withId(R.id.btnEtapaAnterior)).perform(click());
+            onView(withId(R.id.edtPrecoImovel)).check(matches(withText("480000")));
+            onView(withId(R.id.btnEtapaSeguinte)).perform(click());
+            onView(withId(R.id.btnEtapaSeguinte)).perform(click());
+            long limite = SystemClock.uptimeMillis() + 15000;
+            boolean cadastrado = false;
+            while (SystemClock.uptimeMillis() < limite) {
+                try { onView(withText(R.string.imovel_cadastro_sucesso)).check(matches(isDisplayed())); cadastrado = true; break; }
+                catch (androidx.test.espresso.NoMatchingViewException e) { SystemClock.sleep(100); }
+            }
+            assertTrue("Diálogo de cadastro não abriu", cadastrado);
+            Imovel criado = new ServidorSimulado(context).imoveisDoCorretor(Sessao.token(context)).stream()
+                    .filter(i -> titulo.equals(i.titulo)).findFirst().orElseThrow(AssertionError::new);
+            assertEquals("RASCUNHO", criado.status);
+            assertTrue(new ServidorSimulado(context).imoveis().stream().noneMatch(i -> i.id == criado.id));
+            onView(withText(R.string.imovel_cadastro_adicionar_fotos)).perform(click());
+            esperar(FotosImovelActivity.class);
+            esperarTexto(titulo);
+            java.io.File foto = new java.io.File(context.getCacheDir(), "teste-cadastro.jpg");
+            android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(40, 40, android.graphics.Bitmap.Config.ARGB_8888);
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(foto)) { bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 80, out); }
+            new ServidorSimulado(context).enviarFoto(Sessao.token(context), criado.id, foto, null);
+            assertEquals(1, new ServidorSimulado(context).imovel(criado.id).fotos.size());
+            new ContaRepository(context).sair(); entrarConta("cliente@teste.com");
+            try { new ServidorSimulado(context).imovel(criado.id); fail("Cliente não pode ler rascunho"); }
+            catch (ApiException e) { assertEquals(404, e.getStatus()); }
+        }
+    }
+
+    private void preencherCampo(int id, String texto) {
+        onView(withId(id)).perform(androidx.test.espresso.action.ViewActions.scrollTo(), replaceText(texto));
+        closeSoftKeyboard();
+    }
+
     /** Opcional: recebe credenciais locais pelo runner, sem gravá-las no código ou no relatório. */
     @Test public void painelComApiAws() throws Exception {
         android.os.Bundle argumentos = InstrumentationRegistry.getArguments();

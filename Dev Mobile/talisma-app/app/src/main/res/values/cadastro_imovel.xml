@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="imovel_cadastro_titulo">Cadastrar imóvel</string>
+    <string name="imovel_cadastro_etapa">Etapa %1$d de 3</string>
+    <string name="imovel_proprietario">Proprietário</string>
+    <string name="imovel_proprietario_novo">Novo proprietário</string>
+    <string name="imovel_proprietario_nome">Nome do proprietário</string>
+    <string name="imovel_proprietario_telefone">Telefone do proprietário</string>
+    <string name="imovel_campo_titulo">Título do imóvel</string>
+    <string name="imovel_campo_descricao">Descrição</string>
+    <string name="imovel_campo_tipo">Tipo de imóvel</string>
+    <string name="imovel_campo_finalidade">Finalidade</string>
+    <string name="imovel_campo_preco">Preço (R$)</string>
+    <string name="imovel_campo_area">Área total (m²)</string>
+    <string name="imovel_campo_quartos">Quartos</string>
+    <string name="imovel_campo_banheiros">Banheiros</string>
+    <string name="imovel_campo_vagas">Vagas de garagem</string>
+    <string name="imovel_campo_cep">CEP (8 dígitos)</string>
+    <string name="imovel_campo_uf">UF</string>
+    <string name="imovel_campo_cidade">Cidade</string>
+    <string name="imovel_campo_bairro">Bairro</string>
+    <string name="imovel_campo_rua">Logradouro</string>
+    <string name="imovel_campo_numero">Número</string>
+    <string name="imovel_cadastro_aviso">Salvo como rascunho. Adicione fotos e encaminhe para aprovação no painel de gestão antes da publicação na vitrine.</string>
+    <string name="imovel_cadastro_anterior">Anterior</string>
+    <string name="imovel_cadastro_continuar">Continuar</string>
+    <string name="imovel_cadastro_salvar">Salvar rascunho</string>
+    <string name="imovel_cadastro_salvando">Salvando…</string>
+    <string name="imovel_campo_obrigatorio">Preencha este campo</string>
+    <string name="imovel_numero_invalido">Informe um número positivo com até duas casas decimais</string>
+    <string name="imovel_telefone_invalido">Informe um telefone válido</string>
+    <string name="imovel_cep_invalido">Informe os 8 dígitos do CEP</string>
+    <string name="imovel_uf_invalida">Informe a UF com duas letras</string>
+    <string name="imovel_cadastro_sucesso">Imóvel cadastrado!</string>
+    <string name="imovel_cadastro_adicionar_fotos">Adicionar fotos</string>
+    <string name="imovel_cadastro_voltar_lista">Voltar à lista</string>
+    <string name="imovel_cadastro_rascunho_fotos">Rascunho · %1$s</string>
+    <string-array name="imovel_tipos"><item>Casa</item><item>Apartamento</item><item>Terreno</item></string-array>
+    <string-array name="imovel_finalidades"><item>Venda</item><item>Locação</item></string-array>
+    <item type="id" name="txtEtapaCadastro"/><item type="id" name="scrollCadastroImovel"/>
+    <item type="id" name="spProprietario"/><item type="id" name="edtNomeProprietario"/>
+    <item type="id" name="edtTelefoneProprietario"/><item type="id" name="edtTituloImovel"/>
+    <item type="id" name="edtDescricaoImovel"/><item type="id" name="spTipoImovel"/>
+    <item type="id" name="spFinalidadeImovel"/><item type="id" name="edtPrecoImovel"/>
+    <item type="id" name="edtAreaImovel"/><item type="id" name="edtQuartosImovel"/>
+    <item type="id" name="edtBanheirosImovel"/><item type="id" name="edtVagasImovel"/>
+    <item type="id" name="edtCepImovel"/><item type="id" name="edtUfImovel"/>
+    <item type="id" name="edtCidadeImovel"/><item type="id" name="edtBairroImovel"/>
+    <item type="id" name="edtRuaImovel"/><item type="id" name="edtNumeroImovel"/>
+    <item type="id" name="txtErroCadastroImovel"/><item type="id" name="btnEtapaAnterior"/>
+    <item type="id" name="btnEtapaSeguinte"/>
+</resources>

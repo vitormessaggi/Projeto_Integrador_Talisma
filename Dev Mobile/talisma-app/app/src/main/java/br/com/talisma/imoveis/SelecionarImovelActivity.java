@@ -70,6 +70,9 @@ public class SelecionarImovelActivity extends AppCompatActivity {
         });
 
         fotoRepository = new FotoRepository(this);
+        findViewById(R.id.btnCadastrarImovel).setOnClickListener(v -> {
+            if (sessaoDeCorretor(this)) startActivity(new Intent(this, CadastrarImovelActivity.class));
+        });
         ((TextView) findViewById(R.id.txtTituloTela)).setText(R.string.corretor_titulo);
         findViewById(R.id.btnVoltar).setVisibility(View.GONE);
         findViewById(R.id.btnSair).setOnClickListener(v -> confirmarSaida());

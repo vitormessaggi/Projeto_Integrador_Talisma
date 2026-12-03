@@ -132,6 +132,7 @@ public class ServidorSimulado {
     /** Imóvel pelo id; 404 se não existir. */
     public Imovel imovel(long id) throws ApiException {
         simularRede();
+        for (Imovel item : GestaoRepository.rascunhosDoCorretor(context)) if (item.id == id) return copia(item);
         for (Imovel i : carregarImoveis(context)) {
             if (i.id == id) {
                 return copia(i);
@@ -477,6 +478,7 @@ public class ServidorSimulado {
         simularRede();
         long corretorId = corretorDoToken(banco(), token);
         List<Imovel> imoveis = new ArrayList<>();
+        for (Imovel item : GestaoRepository.rascunhosDoCorretor(context)) imoveis.add(copia(item));
         for (Imovel i : carregarImoveis(context)) {
             if (i.corretorId == corretorId) {
                 imoveis.add(copia(i));
@@ -499,6 +501,9 @@ public class ServidorSimulado {
         SQLiteDatabase db = banco();
         long corretorId = corretorDoToken(db, token);
         Imovel imovel = imovelDoSeed(imovelId);
+        if (imovel == null) {
+            for (Imovel item : GestaoRepository.rascunhosDoCorretor(context)) if (item.id == imovelId) imovel = item;
+        }
         if (imovel == null) {
             throw new ApiException(404, texto(R.string.visita_erro_imovel_nao_encontrado));
         }

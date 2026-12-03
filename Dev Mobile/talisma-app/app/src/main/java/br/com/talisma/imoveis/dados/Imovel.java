@@ -43,6 +43,7 @@ public class Imovel {
     public Double longitude;
     public boolean destaque;
     public long corretorId;
+    public String status;
     /** Nome do arquivo em assets/fake/fotos, caminho local absoluto ou URL (ver CarregadorImagem). */
     public List<String> fotos = new ArrayList<>();
     /** Calculada no app ("Perto de mim" — D15); não vem nem vai para o JSON. */
@@ -79,6 +80,8 @@ public class Imovel {
             JSONObject dados = o.optJSONObject("dados");
             o = dados == null ? new JSONObject(resumo.toString()) : new JSONObject(dados.toString());
             o.put("id", resumo.getLong("id"));
+            o.put("status", resumo.optString("status", ""));
+            o.put("corretorId", resumo.optLong("corretorId", 0));
             if (dados == null) {
                 o.put("descricao", detalhe.optString("descricao", ""));
                 o.put("latitude", detalhe.opt("latitude")); o.put("longitude", detalhe.opt("longitude"));
@@ -108,6 +111,7 @@ public class Imovel {
         i.longitude = numero(o, "longitude");
         i.destaque = o.optBoolean("destaque", false);
         i.corretorId = o.optLong("corretorId", 0);
+        i.status = o.optString("status", "");
         JSONArray fotos = o.optJSONArray("fotos");
         if (fotos != null) {
             for (int k = 0; k < fotos.length(); k++) {
@@ -146,6 +150,7 @@ public class Imovel {
             o.put("longitude", longitude != null ? longitude : JSONObject.NULL);
             o.put("destaque", destaque);
             o.put("corretorId", corretorId);
+            o.put("status", status);
             o.put("fotos", new JSONArray(fotos));
         } catch (JSONException e) {
             throw new IllegalStateException(e);

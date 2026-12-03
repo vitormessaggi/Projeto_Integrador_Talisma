@@ -64,8 +64,9 @@ public class ImovelCorretorAdapter extends RecyclerView.Adapter<ImovelCorretorAd
         holder.txtTitulo.setText(imovel.titulo);
         holder.txtLocalizacao.setText(ImovelAdapter.localizacao(context, imovel));
         int fotos = imovel.fotos.size();
-        holder.txtContagemFotos.setText(context.getResources().getQuantityString(
-                R.plurals.corretor_contagem_fotos, fotos, fotos));
+        String contagem = context.getResources().getQuantityString(R.plurals.corretor_contagem_fotos, fotos, fotos);
+        holder.txtContagemFotos.setText("RASCUNHO".equals(imovel.status)
+                ? context.getString(R.string.imovel_cadastro_rascunho_fotos, contagem) : contagem);
         CarregadorImagem.carregar(holder.imgCapa, imovel.capa());
         holder.itemView.setOnClickListener(v -> ouvinte.aoTocar(imovel));
     }

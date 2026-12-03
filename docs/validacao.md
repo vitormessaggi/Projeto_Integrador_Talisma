@@ -88,3 +88,34 @@ Sair remove as telas da conta anterior da pilha. Uma resposta atrasada do perfil
 - Entrega atualizada: versão Android `1.0.1` / versionCode `2`, instalada por atualização no emulador. APK `.local/entrega/Talisma-Imoveis-1.0.1.apk`, SHA-256 `4F4BA78562BA13BDBCDDC2F97F0BC9CEC64AD86AA0CE8E09CFE82CBD37D31B5A`. Não houve alteração nas regras do backend nem nos dados dos pedidos reais.
 
 O fluxo de confirmação/conclusão foi exercitado com dados fictícios. E-mail real já havia sido confirmado pelo usuário; nenhum novo envio a pessoas foi provocado por essa validação. Aparelho físico e Android API 24 continuam fora desta execução.
+
+## Vídeo do Android e cadastro nativo de imóvel — 02/12/2026
+
+O aplicativo passou a oferecer **Cadastrar imóvel** em **Imóveis e fotos**. O formulário nativo tem
+três etapas, permite escolher um proprietário existente ou cadastrar um novo e usa as rotas
+`/api/v1/gestao/proprietarios` e `/api/v1/gestao/imoveis` no modo real. O resultado é um rascunho:
+aprovação e publicação seguem o fluxo existente do painel de gestão. Após salvar, o corretor pode
+abrir a tela de fotos. No modo demonstração, os rascunhos ficam persistidos na área privada do app,
+visíveis somente ao corretor correspondente e excluídos do catálogo público.
+
+- Release assinado, QA, APK instrumentado e lint aprovados localmente. Lint sem erros, com 89 avisos.
+- Bateria instrumentada no Pixel 9 / API 37.1: **6 cenários aprovados**, **1 cenário opcional de AWS
+  não executado** nesta bateria. O novo cenário preenche as três etapas, confere a validação de campo
+  obrigatório, revisa a etapa anterior, salva e lê o rascunho, abre fotos, envia uma foto simulada e
+  verifica que um cliente não pode consultar o rascunho nem encontrá-lo no catálogo público.
+- A gravação utiliza a API Android do Playwright e o `screenrecord` do emulador. São telas reais do
+  APK nativo, sem site responsivo ou WebView. Captura em retrato, 720 × 1616, montagem H.264 a 30 fps,
+  sem áudio, com seis capítulos e cartões identificando o uso de dados fictícios.
+- Roteiro gravado: busca e detalhes; favorito e login do cliente; solicitação de visita; logout e
+  login de corretor; recebimento do contato e confirmação; cadastro de imóvel em rascunho; escolha
+  de imagem no seletor Android e envio; confirmação consultada pelo cliente; Lia, privacidade e logout.
+- Scripts reproduzíveis em `Dev Mobile/scripts/`. Vídeo e capturas ficam fora do Git em
+  `.local/entrega/Talisma-Mobile-Demonstracao.mp4` e `.local/entrega/video-mobile/`.
+- APK atualizado instalado no emulador: **1.0.2 / versionCode 3**,
+  `.local/entrega/Talisma-Imoveis-1.0.2.apk`, SHA-256
+  `33538A56493CD88B56D2F9BEF376CACD0E67E3FA3523F278620EA2D998EF49AD`.
+
+Os pedidos e os imóveis gravados neste vídeo são do modo demonstração da instalação `.qa`.
+O cadastro nativo e o envio da foto de rascunho foram exercitados nesse modo; não foram criados
+imóveis ou alterados pedidos reais na AWS nesta gravação. A execução anterior com AWS continua
+documentada nas seções anteriores, sem ampliar seu escopo para o novo cadastro nativo.
